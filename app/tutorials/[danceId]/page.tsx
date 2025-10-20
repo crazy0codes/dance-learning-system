@@ -2,6 +2,7 @@
 import { useParams, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { BasicPose } from "@/components/BasicPose"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { ArrowLeft, CheckCircle2, Lock, Play, Clock, Star } from "lucide-react"
@@ -36,10 +37,23 @@ const danceTutorials = {
     { id: 3, title: "Expression Basics", duration: "13 min", completed: false, difficulty: "Intermediate" },
     { id: 4, title: "Dramatic Elements", duration: "17 min", completed: false, difficulty: "Advanced" },
   ],
+
+  "68ea64c87fdeff2571d40ad2": [
+    { id: 1, title: "Basic Stance", duration: "5 min", completed: false, difficulty: "Beginner" },
+    { id: 2, title: "Mandala Positions", duration: "11 min", completed: false, difficulty: "Intermediate" },
+    { id: 3, title: "Expression Basics", duration: "13 min", completed: false, difficulty: "Intermediate" },
+    { id: 4, title: "Dramatic Elements", duration: "17 min", completed: false, difficulty: "Advanced" },
+  ],
 }
 
 const danceInfo = {
   bharatanatyam: {
+    name: "Bharatanatyam",
+    description: "Classical dance from Tamil Nadu with intricate hand gestures and expressions",
+    origin: "Tamil Nadu, India",
+    difficulty: "Intermediate",
+  },
+  "68ea64c87fdeff2571d40ad2": {
     name: "Bharatanatyam",
     description: "Classical dance from Tamil Nadu with intricate hand gestures and expressions",
     origin: "Tamil Nadu, India",
@@ -205,6 +219,8 @@ export default function TutorialsPage() {
           </CardContent>
         </Card>
 
+        <BasicPose />
+
         {/* Tutorial List */}
         <div className="space-y-4">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Tutorial Sequence</h2>
@@ -216,13 +232,12 @@ export default function TutorialsPage() {
             return (
               <Card
                 key={tutorial.id}
-                className={`transition-all duration-200 ${
-                  isCompleted
+                className={`transition-all duration-200 ${isCompleted
                     ? "bg-green-50 border-green-200 shadow-sm"
                     : isNext
                       ? "bg-blue-50 border-blue-200 shadow-md hover:shadow-lg"
                       : "bg-gray-50 border-gray-200 opacity-60"
-                }`}
+                  }`}
               >
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
@@ -265,7 +280,7 @@ export default function TutorialsPage() {
                       {isLocked && <Badge className="bg-gray-100 text-gray-600 border-gray-200">Locked</Badge>}
                       {isNext && <Badge className="bg-blue-100 text-blue-800 border-blue-200">Next</Badge>}
 
-                      <Link href={isLocked ? "#" : `/learn/${danceId}/tutorial/${tutorial.id}`}>
+                      <Link href={isLocked ? "#" : `/tutorials/${tutorial.id}/bharatanatyam`}>
                         <Button
                           size="lg"
                           disabled={isLocked}

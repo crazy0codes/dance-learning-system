@@ -199,53 +199,53 @@ export default function SongsPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredSongs.map((song) => (
-              <Card
-                key={song._id}
-                className="group overflow-hidden border-2 hover:border-orange-300 hover:shadow-lg transition-all duration-300"
-              >
-                <CardHeader className="p-0 relative">
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={song.thumbnail_url || "/placeholder.svg?height=200&width=300"}
-                      alt={song.song_name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <Badge className={getDifficultyColor(song.difficulty)}>
-                        {song.difficulty}
-                      </Badge>
+              <Link className="cursor-default" href={`/tutorials/${song._id}`}>
+                <Card
+                  key={song._id}
+                  className="group overflow-hidden border-2 hover:border-orange-300 hover:shadow-lg transition-all duration-300"
+                >
+                  <CardHeader className="p-0 relative">
+                    <div className="relative h-48 overflow-hidden">
+                      <img
+                        src={song.thumbnail_url || "/placeholder.svg?height=200&width=300"}
+                        alt={song.song_name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3">
+                        <Badge className={getDifficultyColor(song.difficulty)}>
+                          {song.difficulty}
+                        </Badge>
+                      </div>
                     </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="p-5">
-                  <CardTitle className="text-lg mb-1 group-hover:text-orange-600 transition-colors">
-                    {song.song_name}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-2 mb-3">
-                    {song.description}
-                  </CardDescription>
+                  </CardHeader>
+                  <CardContent className="p-5">
+                    <CardTitle className="text-lg mb-1 group-hover:text-orange-600 transition-colors">
+                      {song.song_name}
+                    </CardTitle>
+                    <CardDescription className="line-clamp-1 mb-3 ">
+                      {song.description}
+                    </CardDescription>
 
-                  <div className="flex justify-between text-sm text-gray-600 mb-3">
-                    <div className="flex items-center space-x-2">
-                      <Clock className="w-4 h-4 text-pink-500" />
-                      <span>{song.duration ? `${song.duration} min` : "—"}</span>
+                    <div className="flex justify-between text-sm text-gray-600 mb-3">
+                      <div className="flex items-center space-x-2">
+                        <Clock className="w-4 h-4 text-pink-500" />
+                        <span>{song.duration ? `${song.duration} min` : "—"}</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Music2 className="w-4 h-4 text-orange-500" />
+                        <span>{song.lessons ?? 0} Lessons</span>
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <Music2 className="w-4 h-4 text-orange-500" />
-                      <span>{song.lessons ?? 0} Lessons</span>
-                    </div>
-                  </div>
 
-                  <Progress value={song.status === "completed" ? 100 : song.status === "in_progress" ? 50 : 0} className="mb-3" />
+                    <Progress value={song.status === "completed" ? 100 : song.status === "in_progress" ? 50 : 0} className="mb-3" />
 
-                  <Link href={`/tutorial/${song._id}`}>
-                    <Button className="w-full">
+                    <Button className="w-full cursor-pointer">
                       <Play className="w-4 h-4 mr-2" />
                       {song.status === "completed" ? "Practice Again" : "Start Learning"}
                     </Button>
-                  </Link>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         )}

@@ -147,11 +147,11 @@ export default function BrowsePage() {
                 </CardHeader>
                 <CardContent className="p-5">
                   <CardTitle className="text-xl mb-2 group-hover:text-orange-600 transition-colors">{dance.dance_name}</CardTitle>
-                  <CardDescription className="text-sm line-clamp-2">{dance.description}</CardDescription>
+                  <CardDescription className="text-sm line-clamp-1">{dance.description}</CardDescription>
                   <div className="grid grid-cols-2 gap-3 mt-4">
                     <div className="flex items-center space-x-2 text-sm text-gray-600">
                       <MapPin className="w-4 h-4 text-orange-500" />
-                      <span>{dance.origin}</span>
+                      <span className="line-clamp-1">{dance.origin}</span>
                     </div>
                     <div className="flex items-center space-x-2 text-sm text-gray-600">
                       <Music2 className="w-4 h-4 text-pink-500" />

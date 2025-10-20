@@ -2,86 +2,14 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Play, Users, Award, BookOpen, FileX, Bold, WineOff, TrophyIcon } from "lucide-react"
+import { Play, Users, Award, BookOpen } from "lucide-react"
 import Link from "next/link"
 import { getCurrentUser, logout } from "@/app/actions/auth"
 import gsap from 'gsap'
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
+import { Card, CardContent, CardTitle } from "@/components/ui/card"
 gsap.registerPlugin(ScrollTrigger);
 
-const danceStyles = [
-  {
-    id: "bharatanatyam",
-    name: "Bharatanatyam",
-    description: "Classical dance from Tamil Nadu with intricate hand gestures and expressions",
-    difficulty: "Intermediate",
-    duration: "45 min",
-    poses: 12,
-    image: "/placeholder.svg?height=200&width=300&text=Bharatanatyam+Dancer",
-  },
-  {
-    id: "kathak",
-    name: "Kathak",
-    description: "North Indian classical dance known for spins and storytelling",
-    difficulty: "Advanced",
-    duration: "50 min",
-    poses: 15,
-    image: "/placeholder.svg?height=200&width=300&text=Kathak+Dancer",
-  },
-  {
-    id: "odissi",
-    name: "Odissi",
-    description: "Classical dance from Odisha with sculptural poses",
-    difficulty: "Beginner",
-    duration: "40 min",
-    poses: 10,
-    image: "/placeholder.svg?height=200&width=300&text=Odissi+Dancer",
-  },
-  {
-    id: "kuchipudi",
-    name: "Kuchipudi",
-    description: "Classical dance from Andhra Pradesh with dramatic expressions",
-    difficulty: "Intermediate",
-    duration: "42 min",
-    poses: 11,
-    image: "/placeholder.svg?height=200&width=300&text=Kuchipudi+Dancer",
-  },
-]
-
-// Tutorial/video sequences for each dance style
-const danceTutorials = {
-  bharatanatyam: [
-    { id: 1, title: "Basic Hand Positions", duration: "5 min", completed: true },
-    { id: 2, title: "Araimandi Stance", duration: "8 min", completed: true },
-    { id: 3, title: "Muzhumandi Position", duration: "10 min", completed: false },
-    { id: 4, title: "Basic Adavus", duration: "15 min", completed: false },
-    { id: 5, title: "Eye Movements", duration: "12 min", completed: false },
-  ],
-  kathak: [
-    { id: 1, title: "Basic Posture", duration: "6 min", completed: false },
-    { id: 2, title: "Tatkar Steps", duration: "12 min", completed: false },
-    { id: 3, title: "Pirouettes", duration: "18 min", completed: false },
-  ],
-  odissi: [
-    { id: 1, title: "Chouka Position", duration: "7 min", completed: true },
-    { id: 2, title: "Tribhangi Pose", duration: "10 min", completed: false },
-    { id: 3, title: "Basic Movements", duration: "14 min", completed: false },
-  ],
-  kuchipudi: [
-    { id: 1, title: "Basic Stance", duration: "5 min", completed: false },
-    { id: 2, title: "Mandala Positions", duration: "11 min", completed: false },
-    { id: 3, title: "Expression Basics", duration: "13 min", completed: false },
-  ],
-}
-
-// Calculate completion percentage for each dance
-const getCompletionPercentage = (danceId: string) => {
-  const tutorials = danceTutorials[danceId as keyof typeof danceTutorials] || []
-  const completed = tutorials.filter((t) => t.completed).length
-  return Math.round((completed / tutorials.length) * 100)
-}
 
 export default function HomePage() {
   const [user, setUser] = useState<any>(null)
@@ -209,6 +137,9 @@ export default function HomePage() {
                   <div className="flex items-center space-x-3" >
                     <span className="text-sm text-gray-600" > Welcome, {user.email.split(" ")[0]}! </span>
                     < Button variant="outline" asChild >
+                      <Link href="/browse" > Browse </Link>
+                    </Button>
+                    < Button variant="outline" asChild >
                       <Link href="/dashboard" > Dashboard </Link>
                     </Button>
                     < Button variant="outline" onClick={handleLogout} >
@@ -256,26 +187,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section>
+      <section className="hidden lg:block">
         <img
           className="absolute  left-[10%]"
           src={`pngwing.com(3).png`} />
 
-        {/* <img
-          className="absolute  -bottom-[100%] left-[10%] h-140 "
-          src={"svgNatyam.png"} /> */}
 
         <img
           className="absolute right-10 -bottom-[60%] h-200"
           src={`pngwing.com(2).png`} />
-
-        {/* <img
-          className="absolute left-[10%] -bottom-[110%] h-180 "
-          src={`pngwing.com(7).png`} /> */}
-
-        {/* <img
-          className="absolute left-[10%] -bottom-[110%] h-180 "
-          src={`pngwing.com(6).png`} /> */}
 
       </section>
 
